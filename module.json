@@ -1,0 +1,60 @@
+{
+  "name": "UI Utils",
+  "type": "Empty",
+  "path": "Utils",
+  
+  "version": "1.0.0",
+  "description": "UI utilities for Chataigne",
+  "url": "https://github.com/H3mul/AudioUtils-Chataigne",
+
+  "hideDefaultCommands": false,
+
+  "scripts": 
+  [
+    "script.js"
+  ],
+
+  "parameters":
+  {
+    "Audio Cue Creator": {
+      "description": "Audio cue creation helper: creates a new sequence and adds a new cue to the end of the specified conductor",
+      "type": "Container",
+      "collapsed": false,
+      "Conductor Script Path": {
+        "type": "String",
+        "description": "Path to the main cuelist"
+      },
+      "Fade In/Out Time": {
+        "type": "Float",
+        "default": 1.0,
+        "description": "Time for fade in/out"
+      },
+      "Audio file": {
+        "type": "File",
+        "description": "Path to the audio file"
+      },
+        "Add Audio Cue": {
+        "type": "Trigger",
+        "description": "Automatically create a sequence for the audio file and add a cue to the end of the conductor targeted by the script path parameter",
+        "callback": "testCommand"
+      }
+    }
+  },
+
+  "commands":
+  {
+    "AddAudioCueFromFile":
+    {
+      "menu": "Sequence Tools",
+      "callback": "testCommand",
+      "parameters":
+      {
+        "target":
+        {
+          "type": "String",
+          "description": "A test parameter"
+        }
+      }
+    }
+  }
+}
